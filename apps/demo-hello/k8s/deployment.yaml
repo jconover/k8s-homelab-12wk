@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: demo-hello, namespace: apps }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: demo-hello } }
+  template:
+    metadata: { labels: { app: demo-hello } }
+    spec:
+      containers:
+      - name: web
+        image: ghcr.io/YOUR_ORG/demo-hello:latest
+        ports: [{ containerPort: 80 }]
